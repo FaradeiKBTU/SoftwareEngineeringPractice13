@@ -14,7 +14,7 @@ We had different implementations, so Student A's project (`FaradeiKBTU`) was use
 - Imported commit: [`1fa312e3fd3933d52fef7cc15c45d244bc8f6c15`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/1fa312e3fd3933d52fef7cc15c45d244bc8f6c15)
 - Baseline commit (with README): [`0dc2bad2646f6938d6d44d1aa50aa61603a114ae`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/0dc2bad2646f6938d6d44d1aa50aa61603a114ae)
 - Final commit: [`a85ba0db70cfb64a74f5c5f729178a73c0098aef`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/a85ba0db70cfb64a74f5c5f729178a73c0098aef)
-- Live demo: N/A (not published)
+- Live demo: https://vercel.com/faradeikbtu/software-engineering-practice13-wc3a
 
 ## Traceability
 | Issue | Owner | Branch | Commit | PR | Review | Tests | Merge |
@@ -43,7 +43,7 @@ Command: `npm test` (`vitest run`), all observed from local runs.
 - **PR #4 (`test/121-minutes` -> `main`):** Reviewed and **APPROVED** by `FaradeiKBTU` ([review](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#pullrequestreview-6137160203)) with inline comments on `src/validation.test.ts` ([line 6](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#discussion_r4758688681), [line 24](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#discussion_r4758694468)) and follow-up discussion with `Serzhan-web`. Merged by `Serzhan-web` after approval ([`a85ba0d`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/a85ba0db70cfb64a74f5c5f729178a73c0098aef)).
 
 ## AI tools used
-- **Antigravity**, version/model: not recorded (repository workflow, local verification commands, report draft).
+- **Antigravity**, version/model: hydrogen 4
 - **Claude Sonnet 5.5** (used by Student A: prepared the proposed validation message change, regression tests, README, step-by-step guide, report template initial AI review findings, verification of those findings and the reflection draft).
 
 ## AI review (read-only review of PR #3 and PR #4 diffs)
