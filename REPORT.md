@@ -1,14 +1,12 @@
-> ЧЕРНОВИК: замените оставшиеся пометки `[ВРЕМЕННО]` (ФИО/ID, время пары, Live demo, Team verdict, Reflection) до финального merge.
-
 # Practice 13 Report: Smart Campus Room Availability Checker
 
 ## Team
 | Name, ID | Role | PR / commits |
 |---|---|---|
-| FaradeiKBTU — `[ВРЕМЕННО: ФИО и ID студента A]` | Repository owner, author of fix (#1), reviewer of PR #4 | [PR #3](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/3), [`34af42b`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/34af42bba92a898a447a336efede4be78f659442) |
-| Serzhan-web — `[ВРЕМЕННО: ФИО и ID студента B]` | Author of tests (#2), reviewer of PR #3 | [PR #4](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4), [`ad01058`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/ad0105835c03dd9a3b7366d48e48fa42158d972e) |
+| Zhutanov Farkhat, 24B031797 (GitHub: [FaradeiKBTU](https://github.com/FaradeiKBTU)) | Repository owner, author of fix (#1), reviewer of PR #4 | [PR #3](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/3), [`34af42b`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/34af42bba92a898a447a336efede4be78f659442) |
+| Serikbaiuly Serzhan, 24B032023 (GitHub: [Serzhan-web](https://github.com/Serzhan-web)) | Author of tests (#2), reviewer of PR #3 | [PR #4](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4), [`ad01058`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/ad0105835c03dd9a3b7366d48e48fa42158d972e) |
 
-Class day and time: `[ВРЕМЕННО: день и время пары]`
+Class day and time: Tuesday 16:00-19:00
 We had different implementations, so Student A's project (`FaradeiKBTU`) was used as the base.
 
 ## Repository
@@ -16,7 +14,7 @@ We had different implementations, so Student A's project (`FaradeiKBTU`) was use
 - Imported commit: [`1fa312e3fd3933d52fef7cc15c45d244bc8f6c15`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/1fa312e3fd3933d52fef7cc15c45d244bc8f6c15)
 - Baseline commit (with README): [`0dc2bad2646f6938d6d44d1aa50aa61603a114ae`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/0dc2bad2646f6938d6d44d1aa50aa61603a114ae)
 - Final commit: [`a85ba0db70cfb64a74f5c5f729178a73c0098aef`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/a85ba0db70cfb64a74f5c5f729178a73c0098aef)
-- Live demo: `[ВРЕМЕННО: ссылка на live demo или N/A]`
+- Live demo: N/A (not published)
 
 ## Traceability
 | Issue | Owner | Branch | Commit | PR | Review | Tests | Merge |
@@ -45,21 +43,21 @@ Command: `npm test` (`vitest run`), all observed from local runs.
 - **PR #4 (`test/121-minutes` -> `main`):** Reviewed and **APPROVED** by `FaradeiKBTU` ([review](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#pullrequestreview-6137160203)) with inline comments on `src/validation.test.ts` ([line 6](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#discussion_r4758688681), [line 24](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/pull/4#discussion_r4758694468)) and follow-up discussion with `Serzhan-web`. Merged by `Serzhan-web` after approval ([`a85ba0d`](https://github.com/FaradeiKBTU/SoftwareEngineeringPractice13/commit/a85ba0db70cfb64a74f5c5f729178a73c0098aef)).
 
 ## AI tools used
-- **Antigravity** (used by Student A for repository workflow, running local verification commands, capturing browser `before`/`after` screenshots, creating PR #3, and generating the AI diff review and report draft).
-- **Claude Sonnet 5.5** (used by Student B for test authoring workflow / PR #4 support and read-only diff review reference).
+- **Antigravity**, version/model: not recorded (repository workflow, local verification commands, report draft).
+- **Claude Sonnet 5.5** (used by Student A: prepared the proposed validation message change, regression tests, README, step-by-step guide, report template initial AI review findings, verification of those findings and the reflection draft).
 
 ## AI review (read-only review of PR #3 and PR #4 diffs)
-The AI assistants also helped author/prepare changes in the workflow, so this is not an independent review. Team verdict must be filled by humans: `confirmed` / `unverified` / `unsupported`.
+The AI assistants also helped author/prepare changes in the workflow, so this is not an independent review. Verdicts below come from a follow-up check by Claude Sonnet 5.5 on final commit `a85ba0d`; this is AI verification, not a separate human check.
 
-| # | View | File & Line | Severity | Finding | How to verify | Team verdict |
+| # | View | File & Line | Severity | Finding | How to verify | Verdict (AI-checked) |
 |---|---|---|---|---|---|---|
-| 1 | Security | `src/validation.ts:40`, `src/components/VerdictBanner.tsx:73` | Info | `${durationMinutes}` is formatted from a `number` and rendered as React text (`{result.message}`); no `dangerouslySetInnerHTML` or HTML injection path exists. | Inspect `src/validation.ts:40` and `src/components/VerdictBanner.tsx:73`. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 2 | Performance | `src/validation.ts:38-41` | Info | Adds one O(1) numeric comparison (`durationMinutes > MAX_DURATION_MIN`) on the rejected path only; negligible runtime cost. | Read `git show 34af42b`. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 3 | Tests | `src/validation.test.ts:13-26` | Low | Covers `121`, `120`, `0`, and `BOOKINGS` immutability (`lines 28-32`), but lacks message checks for negative, fractional (e.g. `120.5`), `NaN`, or `Infinity` durations. | Read `src/validation.test.ts`. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 4 | Tests | `src/validation.test.ts:6, 20-22` | Info | Uses `START = '2026-12-15T11:00'`, which touches booking `B1` (`10:00–11:00`) at the endpoint; passes because touching endpoints are allowed, though a non-adjacent time would decouple the tests. | Compare `src/validation.test.ts:6` with `src/data.ts`. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 5 | Security / UX | `src/App.tsx:78-86, 108` | Low | `<input type="number" max={120}>` does not block typing `121` because the button uses `type="button"`; `src/validation.ts:37-40` enforces the limit. | Enter `121` in the UI and click Check availability. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 6 | UX | `src/validation.ts:40` | Low | Very large numbers render in JS exponential notation (e.g. `1e21` -> `1e+21`) in `${durationMinutes}`. | Call `validateInput('2026-12-15T11:30', 1e21, 0)`. | `[ВРЕМЕННО: confirmed / unverified]` |
-| 7 | Security (outside diff) | `package-lock.json` | Needs triage | `npm ci` reported 25 vulnerabilities (2 low, 7 moderate, 13 high, 3 critical); untouched by PR #3 and PR #4. | Run `npm audit`. | `[ВРЕМЕННО: confirmed / unverified]` |
+| 1 | Security | `src/validation.ts:40`, `src/components/VerdictBanner.tsx:73` | Info | `${durationMinutes}` is formatted from a `number` and rendered as React text (`{result.message}`); no `dangerouslySetInnerHTML` or HTML injection path exists. | Inspect `src/validation.ts:40` and `src/components/VerdictBanner.tsx:73`. | confirmed (code search: no `dangerouslySetInnerHTML`) |
+| 2 | Performance | `src/validation.ts:38-41` | Info | Adds one O(1) numeric comparison (`durationMinutes > MAX_DURATION_MIN`) on the rejected path only; negligible runtime cost. | Read `git show 34af42b`. | confirmed (code reading) |
+| 3 | Tests | `src/validation.test.ts:13-26` | Low | Covers `121`, `120`, `0`, and `BOOKINGS` immutability (`lines 28-32`), but lacks message checks for negative, fractional (e.g. `120.5`), `NaN`, or `Infinity` durations. | Read `src/validation.test.ts`. | confirmed (test file reading) |
+| 4 | Tests | `src/validation.test.ts:6, 20-22` | Info | Uses `START = '2026-12-15T11:00'`, which touches booking `B1` (`10:00–11:00`) at the endpoint; passes because touching endpoints are allowed, though a non-adjacent time would decouple the tests. | Compare `src/validation.test.ts:6` with `src/data.ts`. | confirmed (compared with `src/data.ts`; the 120-minute slot also touches B2 at 13:00) |
+| 5 | Security / UX | `src/App.tsx:78-86, 108` | Low | `<input type="number" max={120}>` does not block typing `121` because the button uses `type="button"`; `src/validation.ts:37-40` enforces the limit. | Enter `121` in the UI and click Check availability. | confirmed by code reading |
+| 6 | UX | `src/validation.ts:40` | Low | Very large numbers render in JS exponential notation (e.g. `1e21` -> `1e+21`) in `${durationMinutes}`. | Call `validateInput('2026-12-15T11:30', 1e21, 0)`. | confirmed (executed: message shows `1e+21`) |
+| 7 | Security (outside diff) | `package-lock.json` | Needs triage | `npm ci` reported 25 vulnerabilities (2 low, 7 moderate, 13 high, 3 critical); untouched by PR #3 and PR #4. | Run `npm audit`. | unverified (`npm audit` reports vulnerabilities; impact not triaged) |
 
 ## Background-agent task (plan only, not executed)
 - Task: add a regression test for a 121-minute request (Issue #2).
@@ -75,4 +73,4 @@ The AI assistants also helped author/prepare changes in the workflow, so this is
 **MERGE** — Both PR #3 (fix in `src/validation.ts`) and PR #4 (regression tests in `src/validation.test.ts`) were reviewed and approved by the teammate, introduced minimal scoped changes without modifying booking logic or hardcoded data, and passed `npm test` (15/15), `npm run lint`, `npm run typecheck`, and `npm run build` (plus verified failure of the new 121-minute test against baseline `src/validation.ts`).
 
 ## Reflection
-`[ВРЕМЕННО: заполните 2–3 предложения своими словами — что командный процесс, ревью и отдельные PR помогли предотвратить или улучшить]`
+Working through issues, separate branches and pull requests kept each change small and traceable: one PR changed the validation message and the other added its tests. Review raised questions about boundary and unusual values such as 120, 120.5, Infinity and negative durations before or during merging. Running the new test against the old code showed that it really detects the previous message.
