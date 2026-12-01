@@ -35,10 +35,14 @@ export function validateInput(start: string, durationMinutes: number, nowMs: num
   }
 
   if (!(durationMinutes > 0 && durationMinutes <= MAX_DURATION_MIN)) {
+    const message =
+      durationMinutes > MAX_DURATION_MIN
+        ? `Booking duration cannot exceed ${MAX_DURATION_MIN} minutes. You entered ${durationMinutes}.`
+        : `Duration must be greater than 0 and at most ${MAX_DURATION_MIN} minutes.`;
     return {
       valid: false,
       reasonCode: 'INVALID_DURATION',
-      message: `Duration must be greater than 0 and at most ${MAX_DURATION_MIN} minutes.`,
+      message,
     };
   }
 
